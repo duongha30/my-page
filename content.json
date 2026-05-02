@@ -52,8 +52,8 @@
                 "type": "primary"
             },
             {
-                "href": "https://drive.google.com/file/d/1rYKyWQRJ9K5pb8J9G_MxdTuMLHGRcHyq/view?usp=drive_link",
-                "label": "Resume",
+                "href": "https://drive.google.com/file/d/1_PjZR_zp1GaEOsjgkAIo5M7BGM1rAXbu/view?usp=drive_link",
+                "label": "Résumé",
                 "type": "primary",
                 "target": "_blank"
             }
@@ -110,7 +110,7 @@
         ],
         "timeline": [
             {
-                "date": "Nov 2021 — Present",
+                "date": "Oct 2021 — July 2026",
                 "role": "Software Engineer",
                 "company": "Viaccess-Orca · Finland",
                 "bullets": [
@@ -196,7 +196,7 @@
                 "icon": "🎓",
                 "degree": "M.S in Information and Communication Technology",
                 "school": "Turku University · Finland",
-                "period": "Aug 2024 — Present"
+                "period": "Ongoing"
             },
             {
                 "icon": "🎓",
