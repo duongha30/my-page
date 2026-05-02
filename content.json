@@ -52,7 +52,7 @@
                 "type": "primary"
             },
             {
-                "href": "https://drive.google.com/file/d/1_PjZR_zp1GaEOsjgkAIo5M7BGM1rAXbu/view?usp=drive_link",
+                "href": "https://drive.google.com/file/d/16VbkY6x40BBplgR-d24hOehkRRxQGrqd/view?usp=drive_link",
                 "label": "Résumé",
                 "type": "primary",
                 "target": "_blank"
@@ -176,8 +176,9 @@
                 "emoji": "🎥",
                 "thumbnailGradient": "linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)",
                 "title": "Google Meet Clone",
-                "description": "A real-time video calling and meetings app with peer-to-peer connections, room creation, and live chat powered by WebRTC and Socket.io.",
+                "description": "A real-time video calling and meetings app with peer-to-peer connections, room creation, and live chat powered by WebRTC and Socket.io; Claude Code integration in version 2.0",
                 "tags": [
+                    "Claude Code",
                     "ReactJS",
                     "Node.js",
                     "PeerJS",
