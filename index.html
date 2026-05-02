@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>John Doe — Frontend Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <nav id="navbar">
+        <a href="#about" class="nav-logo" id="nav-logo"></a>
+        <ul class="nav-links" id="nav-links"></ul>
+    </nav>
+
+    <section id="about">
+        <div class="section-wrapper">
+            <div class="about-grid">
+                <div id="about-content"></div>
+                <div class="about-avatar">
+                    <div class="avatar-frame">
+                        <img class="avatar-photo" src="asset/portrait.jpg" alt="Duong Ha" />
+                        <div class="avatar-decoration"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="section-wrapper">
+            <p class="section-label" id="exp-label"></p>
+            <h2 class="section-title" id="exp-title"></h2>
+            <div class="section-divider"></div>
+            <div class="experience-layout">
+                <div class="skills-panel" id="skills-panel"></div>
+                <div class="timeline" id="timeline"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-wrapper">
+            <p class="section-label" id="proj-label"></p>
+            <h2 class="section-title" id="proj-title"></h2>
+            <div class="section-divider"></div>
+            <div class="projects-grid" id="projects-grid"></div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="section-wrapper">
+            <p class="section-label" id="edu-label"></p>
+            <h2 class="section-title" id="edu-title"></h2>
+            <div class="section-divider"></div>
+            <div class="education-list" id="education-list"></div>
+        </div>
+    </section>
+
+
+
+    <footer id="site-footer"></footer>
+
+    <script>
+        var SVG_DEMO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+        var SVG_GITHUB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>';
+
+        function esc(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function render(data) {
+            // Meta
+            document.title = data.meta.title;
+
+            // Navbar
+            document.getElementById('nav-logo').textContent = data.meta.navLogo;
+            document.getElementById('nav-links').innerHTML = data.nav
+                .map(function (link, i) {
+                    return '<li><a href="' + esc(link.href) + '" class="nav-link' + (i === 0 ? ' active' : '') + '">' + esc(link.label) + '</a></li>';
+                }).join('');
+
+            // About
+            var a = data.about;
+            document.getElementById('about-content').innerHTML =
+                '<p class="about-greeting">' + esc(a.greeting) + '</p>' +
+                '<h1 class="about-name">' + esc(a.name) + '</h1>' +
+                '<p class="about-title"><span>' + esc(a.titleHighlight) + '</span> - ' + esc(a.titleSuffix) + '</p>' +
+                '<p class="about-bio">' + esc(a.bio) + '</p>' +
+                '<div class="about-tech-stack">' +
+                a.techStack.map(function (t) {
+                    return '<span class="about-tech-tag">' + esc(t) + '</span>';
+                }).join('') +
+                '</div>' +
+                '<div class="about-cta">' +
+                a.cta.map(function (c) {
+                    var tgt = c.target ? ' target="' + esc(c.target) + '" rel="noopener noreferrer"' : '';
+                    return '<a href="' + esc(c.href) + '" class="btn-' + esc(c.type) + '"' + tgt + '>' + esc(c.label) + '</a>';
+                }).join('') +
+                '</div>';
+
+            // Experience
+            var e = data.experience;
+            document.getElementById('exp-label').textContent = e.sectionLabel;
+            document.getElementById('exp-title').textContent = e.sectionTitle;
+            document.getElementById('skills-panel').innerHTML =
+                '<h3>' + esc(e.skillsTitle) + '</h3>' +
+                e.skillCategories.map(function (cat) {
+                    return '<div class="skill-category">' +
+                        '<p class="skill-category-title">' + esc(cat.title) + '</p>' +
+                        '<div class="skill-tags">' +
+                        cat.skills.map(function (s) { return '<span class="skill-tag">' + esc(s) + '</span>'; }).join('') +
+                        '</div></div>';
+                }).join('');
+            document.getElementById('timeline').innerHTML = e.timeline.map(function (job) {
+                return '<div class="timeline-item">' +
+                    '<p class="timeline-date">' + esc(job.date) + '</p>' +
+                    '<p class="timeline-role">' + esc(job.role) + '</p>' +
+                    '<p class="timeline-company">' + esc(job.company) + '</p>' +
+                    '<ul class="timeline-desc">' +
+                    job.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') +
+                    '</ul></div>';
+            }).join('');
+
+            // Projects
+            var p = data.projects;
+            document.getElementById('proj-label').textContent = p.sectionLabel;
+            document.getElementById('proj-title').textContent = p.sectionTitle;
+            document.getElementById('projects-grid').innerHTML = p.items.map(function (proj) {
+                return '<div class="project-card">' +
+                    '<div class="project-thumbnail" style="background: ' + esc(proj.thumbnailGradient) + ';">' + proj.emoji + '</div>' +
+                    '<div class="project-body">' +
+                    '<h3 class="project-title">' + esc(proj.title) + '</h3>' +
+                    '<p class="project-desc">' + esc(proj.description) + '</p>' +
+                    '<div class="project-tags">' +
+                    proj.tags.map(function (t) { return '<span class="project-tag">' + esc(t) + '</span>'; }).join('') +
+                    '</div>' +
+                    '<div class="project-links">' +
+                    // '<a href="' + esc(proj.demoUrl) + '" class="project-link">' + SVG_DEMO + ' Live Demo</a>' +
+                    '<a href="' + esc(proj.githubUrl) + '" class="project-link">' + SVG_GITHUB + ' GitHub</a>' +
+                    '</div>' +
+                    '</div></div>';
+            }).join('');
+
+            // Education
+            var ed = data.education;
+            document.getElementById('edu-label').textContent = ed.sectionLabel;
+            document.getElementById('edu-title').textContent = ed.sectionTitle;
+            document.getElementById('education-list').innerHTML = ed.items.map(function (item) {
+                return '<div class="edu-card">' +
+                    '<div class="edu-icon">' + item.icon + '</div>' +
+                    '<div>' +
+                    '<p class="edu-degree">' + esc(item.degree) + '</p>' +
+                    '<p class="edu-school">' + esc(item.school) + '</p>' +
+                    '<p class="edu-period">' + esc(item.period) + '</p>' +
+                    '</div></div>';
+            }).join('');
+
+
+
+            // Footer
+            var footer = document.getElementById('site-footer');
+            var fp = document.createElement('p');
+            fp.textContent = data.footer.text;
+            footer.appendChild(fp);
+
+            // Init after DOM is fully populated
+            initCarousel();
+            initNavObserver();
+        }
+
+        function initCarousel() {
+            var track = document.getElementById('carouselTrack');
+            var dotsContainer = document.getElementById('carouselDots');
+            var slides = track.querySelectorAll('.carousel-slide');
+            var current = 0;
+            var autoTimer = null;
+
+            slides.forEach(function (_, i) {
+                var dot = document.createElement('button');
+                dot.className = 'dot' + (i === 0 ? ' active' : '');
+                dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+                dot.addEventListener('click', function () { goTo(i); resetTimer(); });
+                dotsContainer.appendChild(dot);
+            });
+
+            function goTo(index) {
+                current = (index + slides.length) % slides.length;
+                track.style.transform = 'translateX(-' + (current * 100) + '%)';
+                dotsContainer.querySelectorAll('.dot').forEach(function (d, i) {
+                    d.classList.toggle('active', i === current);
+                });
+            }
+
+            function startTimer() {
+                autoTimer = setInterval(function () { goTo(current + 1); }, 5000);
+            }
+
+            function resetTimer() {
+                clearInterval(autoTimer);
+                startTimer();
+            }
+
+            document.getElementById('prevBtn').addEventListener('click', function () { goTo(current - 1); resetTimer(); });
+            document.getElementById('nextBtn').addEventListener('click', function () { goTo(current + 1); resetTimer(); });
+
+            var wrapper = document.querySelector('.carousel-outer');
+            wrapper.addEventListener('mouseenter', function () { clearInterval(autoTimer); });
+            wrapper.addEventListener('mouseleave', startTimer);
+
+            var touchStartX = 0;
+            track.addEventListener('touchstart', function (e) { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+            track.addEventListener('touchend', function (e) {
+                var diff = touchStartX - e.changedTouches[0].screenX;
+                if (Math.abs(diff) > 50) { goTo(diff > 0 ? current + 1 : current - 1); resetTimer(); }
+            }, { passive: true });
+
+            startTimer();
+        }
+
+        function initNavObserver() {
+            var sections = document.querySelectorAll('section[id]');
+            var navLinks = document.querySelectorAll('.nav-link');
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        var id = entry.target.id;
+                        navLinks.forEach(function (link) {
+                            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                        });
+                    }
+                });
+            }, { rootMargin: '-40% 0px -55% 0px' });
+            sections.forEach(function (s) { observer.observe(s); });
+        }
+
+        fetch('content.json')
+            .then(function (res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+            })
+            .then(render)
+            .catch(function (err) { console.error('Failed to load content.json:', err); });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,259 @@
+{
+    "meta": {
+        "title": "Duong Ha — Frontend Developer",
+        "navLogo": "DH."
+    },
+    "nav": [
+        {
+            "href": "#about",
+            "label": "About"
+        },
+        {
+            "href": "#experience",
+            "label": "Experience"
+        },
+        {
+            "href": "#projects",
+            "label": "Projects"
+        },
+        {
+            "href": "#education",
+            "label": "Education"
+        }
+    ],
+    "about": {
+        "greeting": "👋 Hello, I'm",
+        "name": "Duong Ha",
+        "titleHighlight": "Frontend Developer",
+        "titleSuffix": "Web · Mobile · Backend NodeJS",
+        "bio": "Software Engineer with 4+ years of experience building multi-platform media streaming applications, cross-platform mobile apps, and web solutions. Currently working at Viaccess-Orca (Finland) and pursuing an M.S in ICT at Turku University. Passionate about clean code, performance, and great user experiences. 🟢 Open to new opportunities from July 2026.",
+        "techStack": [
+            "ReactJS",
+            "Redux Toolkit",
+            "React Native",
+            "TypeScript",
+            "Node.js",
+            "Claude Code",
+            "Socket.IO",
+            "Redis",
+            "MongoDB",
+            "Playwright",
+            "Figma"
+        ],
+        "cta": [
+            {
+                "href": "https://www.linkedin.com/in/duong-ha-57734b172/",
+                "label": "LinkedIn",
+                "type": "primary"
+            },
+            {
+                "href": "https://github.com/duongha30",
+                "label": "GitHub",
+                "type": "primary"
+            },
+            {
+                "href": "./asset/Duong_Ha_Resume.pdf",
+                "label": "Resume",
+                "type": "primary",
+                "target": "_blank"
+            }
+        ],
+        "avatarInitials": "DH"
+    },
+    "experience": {
+        "sectionLabel": "Career",
+        "sectionTitle": "Experience & Skills",
+        "skillsTitle": "Tech Stack",
+        "skillCategories": [
+            {
+                "title": "Frontend & Mobile",
+                "skills": [
+                    "ReactJS",
+                    "Redux Toolkit",
+                    "React Native",
+                    "TypeScript",
+                    "JavaScript",
+                    "HTML",
+                    "CSS"
+                ]
+            },
+            {
+                "title": "Backend",
+                "skills": [
+                    "Node.js",
+                    "Redis",
+                    "Socket.IO"
+                ]
+            },
+            {
+                "title": "Testing & Automation",
+                "skills": [
+                    "Robot Framework",
+                    "Playwright",
+                    "Detox"
+                ]
+            },
+            {
+                "title": "Platforms & Tools",
+                "skills": [
+                    "Claude Code",
+                    "Web Browser",
+                    "iOS / Android",
+                    "Android TV",
+                    "webOS",
+                    "Tizen",
+                    "mySQL",
+                    "MongoDB",
+                    "Figma"
+                ]
+            }
+        ],
+        "timeline": [
+            {
+                "date": "Nov 2021 — Present",
+                "role": "Software Engineer",
+                "company": "Viaccess-Orca · Finland",
+                "bullets": [
+                    "Develop and maintain the VO media streaming content white label application working across platforms (web, Android/iOS, Android TV, webOS & Tizen smart TV) for various VO customers worldwide",
+                    "Implement feature configuration, dynamic and customisable designs per customer requirements",
+                    "Engage in automation testing using Robot Framework, Playwright and Detox test frameworks",
+                    "Contribute to the release process and CI/CD pipeline management"
+                ]
+            },
+            {
+                "date": "Feb 2021 — Feb 2022",
+                "role": "React Native Developer",
+                "company": "TaskShare · Finland",
+                "bullets": [
+                    "Developed TaskShare, a cutting-edge mobile application for seamless task-sharing across Android and iOS platforms",
+                    "Built features enabling users to effortlessly collaborate, share tasks, and enhance teamwork productivity",
+                    "Performed code review and maintenance; participated in UI design and sprint reviews"
+                ]
+            },
+            {
+                "date": "Mar 2016 — Mar 2017",
+                "role": "Designer",
+                "company": "Duc Nhat Embroidery · Vietnam",
+                "bullets": [
+                    "Designed embroidery patterns using Wilcom software for production",
+                    "Documented design specifications and operated SWF embroidery machines to create mockups"
+                ]
+            }
+        ]
+    },
+    "projects": {
+        "sectionLabel": "Work",
+        "sectionTitle": "Featured Projects",
+        "items": [
+            {
+                "emoji": "🎲",
+                "thumbnailGradient": "linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%)",
+                "title": "HiLoEquation",
+                "description": "A high-stakes multiplayer game blending mathematical equation-building with poker-style betting. Players compete in real-time to build the highest-value equations.",
+                "tags": [
+                    "ReactJS",
+                    "Redux Toolkit",
+                    "Node.js",
+                    "Socket.IO",
+                    "Redis"
+                ],
+                "demoUrl": "#",
+                "githubUrl": "https://github.com/duongha30/HiLoEquation"
+            },
+            {
+                "emoji": "🛒",
+                "thumbnailGradient": "linear-gradient(135deg, #10b981 0%, #0ea5e9 100%)",
+                "title": "ECommerceNodeJS",
+                "description": "A full-featured e-commerce web application with product management, user authentication, cart, and order processing.",
+                "tags": [
+                    "Node.js",
+                    "MongoDB"
+                ],
+                "demoUrl": "#",
+                "githubUrl": "https://github.com/duongha30/ECommerceNodeJS"
+            },
+            {
+                "emoji": "🎥",
+                "thumbnailGradient": "linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)",
+                "title": "Google Meet Clone",
+                "description": "A real-time video calling and meetings app with peer-to-peer connections, room creation, and live chat powered by WebRTC and Socket.io.",
+                "tags": [
+                    "ReactJS",
+                    "Node.js",
+                    "PeerJS",
+                    "Socket.IO"
+                ],
+                "demoUrl": "#",
+                "githubUrl": "https://github.com/duongha30/GoogleMeet"
+            }
+        ]
+    },
+    "education": {
+        "sectionLabel": "Background",
+        "sectionTitle": "Education",
+        "items": [
+            {
+                "icon": "🎓",
+                "degree": "M.S in Information and Communication Technology",
+                "school": "Turku University · Finland",
+                "period": "Aug 2024 — Present"
+            },
+            {
+                "icon": "🎓",
+                "degree": "B.E in Information Technology",
+                "school": "Vaasa University of Applied Sciences · Finland",
+                "period": "2018 — 2022"
+            },
+            {
+                "icon": "📜",
+                "degree": "Associate's Degree, Business / Commerce",
+                "school": "Dong Nai University · Vietnam",
+                "period": "2012 — 2016"
+            }
+        ]
+    },
+    "recommendations": {
+        "sectionLabel": "Testimonials",
+        "sectionTitle": "Recommendations",
+        "items": [
+            {
+                "text": "John is one of the most talented frontend developers I've had the pleasure of working with. His attention to detail, performance mindset, and ability to deliver under pressure made him an invaluable asset to our team at TechCorp.",
+                "authorName": "Sarah Mitchell",
+                "authorRole": "Engineering Manager · TechCorp Solutions",
+                "avatarInitials": "SM",
+                "avatarGradient": "linear-gradient(135deg, #38bdf8, #6366f1)"
+            },
+            {
+                "text": "Working with John was an absolute pleasure. He translated design mockups into pixel-perfect, accessible UIs with impressive speed and brought great ideas that meaningfully improved our product's design system.",
+                "authorName": "Liam Chen",
+                "authorRole": "Lead Product Designer · Innovate Studio",
+                "avatarInitials": "LC",
+                "avatarGradient": "linear-gradient(135deg, #10b981, #0ea5e9)"
+            },
+            {
+                "text": "John's expertise in React Native helped us ship a top-rated fitness app. He identified performance bottlenecks early on and delivered a smooth, native-feeling experience on both iOS and Android — on time and within budget.",
+                "authorName": "Maya Kim",
+                "authorRole": "CTO · FitTrack Inc.",
+                "avatarInitials": "MK",
+                "avatarGradient": "linear-gradient(135deg, #f59e0b, #ef4444)"
+            },
+            {
+                "text": "I was impressed by John's ability to take full ownership of complex features from planning through to deployment. He's not just a coder — he thinks deeply about user experience and business goals, which is remarkably rare.",
+                "authorName": "Alex Petrov",
+                "authorRole": "Product Manager · Innovate Studio",
+                "avatarInitials": "AP",
+                "avatarGradient": "linear-gradient(135deg, #8b5cf6, #ec4899)"
+            },
+            {
+                "text": "John mentored me during my first months as a junior developer. He has a gift for explaining complex concepts clearly and always made time for thoughtful code reviews. An exceptional developer and an even better teammate.",
+                "authorName": "Rachel Nguyen",
+                "authorRole": "Junior Developer · TechCorp Solutions",
+                "avatarInitials": "RN",
+                "avatarGradient": "linear-gradient(135deg, #84cc16, #14b8a6)"
+            }
+        ]
+    },
+    "footer": {
+        "text": "Designed & built with ❤️  ·  © 2026 Duong Ha"
+    }
+}
