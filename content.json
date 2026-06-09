@@ -25,18 +25,22 @@
         "greeting": "👋 Hello, I'm",
         "name": "Duong Ha",
         "titleHighlight": "Software Developer",
-        "titleSuffix": "Web · Mobile · Backend NodeJS",
+        "titleSuffix": "React Native · React · NodeJS",
         "bio": "Software Engineer with 5 years of experience building multi-platform media streaming applications, cross-platform mobile apps, and web solutions. Currently working at Viaccess-Orca (Finland) and pursuing an M.S in ICT at Turku University. Passionate about clean code, performance, and great user experiences. 🟢 Open to new opportunities from July 2026.",
         "techStack": [
+            "React Native",
             "ReactJS",
             "Redux Toolkit",
-            "React Native",
             "TypeScript",
             "Node.js",
+            "NestJS",
+            "ExpressJS",
             "Claude Code",
             "Socket.IO",
             "Redis",
+            "PostgreSQL",
             "MongoDB",
+            "Prisma",
             "Playwright",
             "Figma"
         ],
@@ -52,7 +56,7 @@
                 "type": "primary"
             },
             {
-                "href": "https://drive.google.com/file/d/13MHgDuXzo4i8cg0ha6Okeq6m7JQm92_A/view?usp=drive_link",
+                "href": "https://drive.google.com/file/d/1yuuWzI4s5xahZS9HAqKn9HJPtumvoiok/view?usp=sharing",
                 "label": "Résumé",
                 "type": "primary",
                 "target": "_blank"
@@ -73,6 +77,7 @@
                     "React Native",
                     "TypeScript",
                     "JavaScript",
+                    "Kotlin",
                     "HTML",
                     "CSS"
                 ]
@@ -81,7 +86,8 @@
                 "title": "Backend",
                 "skills": [
                     "Node.js",
-                    "Redis",
+                    "NestJS",
+                    "ExpressJS",
                     "Socket.IO"
                 ]
             },
@@ -97,13 +103,17 @@
                 "title": "Platforms & Tools",
                 "skills": [
                     "Claude Code",
+                    "Docker",
+                    "mySQL",
+                    "MongoDB",
+                    "PostgreSQL",
+                    "Redis",
+                    "Prisma",
                     "Web Browser",
                     "iOS / Android",
                     "Android TV",
                     "webOS",
                     "Tizen",
-                    "mySQL",
-                    "MongoDB",
                     "Figma"
                 ]
             }
@@ -114,10 +124,12 @@
                 "role": "Software Engineer",
                 "company": "Viaccess-Orca · Finland",
                 "bullets": [
-                    "Develop and maintain the VO media streaming content white label application working across platforms (web, Android/iOS, Android TV, webOS & Tizen smart TV) for various VO customers worldwide",
-                    "Implement feature configuration, dynamic and customisable designs per customer requirements",
-                    "Engage in automation testing using Robot Framework, Playwright and Detox test frameworks",
-                    "Contribute to the release process and CI/CD pipeline management"
+                    "Develop and maintain a large-scale, white label media streaming application in React and React Native (Typescript & Javascript), targeting Web, iOS, Android, Android TV, webOS, and Tizen smart TV for global customers",
+                    "Established the foundation for the Smart TV platform using a React-based architecture, including spatial navigation, customized Webpack/rsbuild bundler and babel transpiler to support both legacy and modern TV devices",
+                    "Implement new features end-to-end (React Native RCU key mapping, continuous watching carousel, performance improvement, etc.) and conduct code reviews",
+                    "Contributed as part of the QA team to drive mobile test automation using Detox, Playwright, and Robot Framework",
+                    "Established Robot Framework testing on iOS, implemented test scenarios (total 660 test cases in Q1/2026) across multiple platforms, and managed CI/CD release pipelines",
+                    "Support Figma design and UI integration"
                 ]
             },
             {
@@ -125,18 +137,8 @@
                 "role": "React Native Developer",
                 "company": "TaskShare · Finland",
                 "bullets": [
-                    "Developed TaskShare, a cutting-edge mobile application for seamless task-sharing across Android and iOS platforms",
-                    "Built features enabling users to effortlessly collaborate, share tasks, and enhance teamwork productivity",
-                    "Performed code review and maintenance; participated in UI design and sprint reviews"
-                ]
-            },
-            {
-                "date": "Mar 2016 — Mar 2017",
-                "role": "Designer",
-                "company": "Duc Nhat Embroidery · Vietnam",
-                "bullets": [
-                    "Designed embroidery patterns using Wilcom software for production",
-                    "Documented design specifications and operated SWF embroidery machines to create mockups"
+                    "Built and shipped a cross-platform mobile application (Android and iOS) in React Native, developing UI components and application features from design through release",
+                    "Reviewed code, resolved production issues, and participated in UI design discussions and sprint reviews with cross-functional stakeholders"
                 ]
             }
         ]
