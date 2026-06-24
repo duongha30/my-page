@@ -1,6 +1,6 @@
 {
     "meta": {
-        "title": "Duong Ha — Software Developer",
+        "title": "Duong Ha — Full-Stack",
         "navLogo": "DH."
     },
     "nav": [
@@ -17,6 +17,10 @@
             "label": "Projects"
         },
         {
+            "href": "#approach",
+            "label": "How I Build"
+        },
+        {
             "href": "#education",
             "label": "Education"
         }
@@ -24,9 +28,10 @@
     "about": {
         "greeting": "👋 Hello, I'm",
         "name": "Duong Ha",
-        "titleHighlight": "Software Developer",
-        "titleSuffix": "React Native · React · NodeJS",
-        "bio": "Software Engineer with 5 years of experience building multi-platform media streaming applications, cross-platform mobile apps, and web solutions. Currently working at Viaccess-Orca (Finland) and pursuing an M.S in ICT at Turku University. Passionate about clean code, performance, and great user experiences.",
+        "titleHighlight": "Full-Stack Builder",
+        "titleSuffix": "React · React Native · Node.js",
+        "bio": "I'm a full-stack engineer who ships. Over five years I've taken features from a blank file to production across six platforms — web, iOS, Android, Android TV, webOS and Tizen — including architecting a Smart TV app foundation from scratch and building a 660-case automated test system in a language I didn't know when I started. I'm comfortable owning ambiguous problems end-to-end: choosing the architecture, making the tradeoffs, and getting it in front of users. I work AI-native, using coding agents daily to go from idea to working software faster.",
+        "domainNote": "I work in streaming, so I've studied how modern video delivery works end to end — adaptive bitrate, HLS/DASH/CMAF, the MSE/EME browser APIs, and DRM. Not work I shipped; knowledge I went and got.",
         "techStack": [
             "React Native",
             "ReactJS",
@@ -123,12 +128,10 @@
                 "role": "Software Engineer",
                 "company": "Viaccess-Orca · Finland",
                 "bullets": [
-                    "Develop and maintain a large-scale, white label media streaming application in React and React Native (Typescript & Javascript), targeting Web, iOS, Android, Android TV, webOS, and Tizen smart TV for global customers",
-                    "Established the foundation for the Smart TV platform using a React-based architecture, including spatial navigation, customized Webpack/rsbuild bundler and babel transpiler to support both legacy and modern TV devices",
-                    "Implement new features end-to-end (React Native RCU key mapping, continuous watching carousel, performance improvement, etc.) and conduct code reviews",
-                    "Contributed as part of the QA team to drive mobile test automation using Detox, Playwright, and Robot Framework",
-                    "Established Robot Framework testing on iOS, implemented test scenarios (total 660 test cases in Q1/2026) across multiple platforms, and managed CI/CD release pipelines",
-                    "Support Figma design and UI integration"
+                    "Architected the Smart TV app foundation from scratch — a React-based spatial-navigation system and a customized Webpack/rsbuild + Babel toolchain that runs on both legacy and modern TV hardware (Tizen, webOS, Android TV).",
+                    "Shipped and maintained a white-label streaming platform delivered to international TV providers across six platforms from a single shared codebase.",
+                    "Built customer-facing features end-to-end (RCU key mapping, continuous-watching carousel, performance work) and reviewed peers' code.",
+                    "Built the team's automated testing system in Robot Framework — learning Python from zero — delivering 660 keyword-driven test cases by Q1 2026, designed so non-engineers could extend coverage; managed the CI/CD release pipelines."
                 ]
             },
             {
@@ -136,48 +139,46 @@
                 "role": "React Native Developer",
                 "company": "TaskShare · Finland",
                 "bullets": [
-                    "Built and shipped a cross-platform mobile application (Android and iOS) in React Native, developing UI components and application features from design through release",
-                    "Reviewed code, resolved production issues, and participated in UI design discussions and sprint reviews with cross-functional stakeholders"
+                    "Took a cross-platform mobile app (iOS + Android) from Figma designs to store release in React Native — building the UI and features, then owning post-launch production fixes.",
+                    "Worked directly with cross-functional stakeholders in UI design discussions and sprint reviews."
                 ]
             }
         ]
     },
     "projects": {
         "sectionLabel": "Work",
-        "sectionTitle": "Featured Projects",
+        "sectionTitle": "Featured Case Studies",
         "items": [
             {
-                "emoji": "🎲",
+                "emoji": "🃏",
                 "thumbnailGradient": "linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%)",
                 "title": "HiLoEquation",
-                "description": "A high-stakes multiplayer game blending mathematical equation-building with poker-style betting. Players compete in real-time to build the highest-value equations.",
+                "tagline": "Real-time multiplayer math-meets-poker card game",
+                "problem": "Real-time multiplayer is where most side projects break — every player must see identical hands, bets, and turn state within milliseconds, and one source-of-truth bug means a player sees the wrong board or someone else's hidden card. I wanted to prove I could build an authoritative, low-latency multiplayer engine, not just CRUD with a chat layer on top.",
+                "approach": "Server-authoritative design: a Node.js + Socket.IO server owns all game state (deck, hands, bets, betting-round turns) in Redis and broadcasts deltas — clients never trust their own copy. Each player's hidden 'hole card' is AES-256-CBC encrypted per-player before broadcast, so a sniffed socket payload can't reveal an opponent's hand while the server still holds plaintext for scoring. A deterministic equation validator re-checks and auto-corrects every submitted equation server-side (operand/operator alternation, sqrt/multiply combinators, standard precedence) rather than trusting client-submitted values. MongoDB persists durable data (accounts, rooms, RS256 JWT key pairs); Redux Toolkit keeps client state predictable off the socket event stream.",
+                "tradeoffs": "Chose server-authoritative over peer-to-peer for correctness — more round trips and server load in exchange for a game that can't desync or be cheated by a modified client. Later added a client-side mirror of the equation validator purely for live UX feedback (instant ✓/✗ while arranging cards), but kept it advisory-only: the server's re-validated result is what actually pays out the pot.",
+                "outcome": "A working multiplayer card game — room creation/join, encrypted card dealing, multi-round poker-style betting, and a full Hi/Lo pot declaration-and-showdown flow — with consistent, cheat-resistant state across every connected client. The same patterns (authoritative server state in Redis, strict per-socket event contracts, encrypted payloads) are the exact foundation behind the chat, collaboration, and live-presence features startups need.",
                 "tags": [
                     "ReactJS",
+                    "TypeScript",
                     "Redux Toolkit",
                     "Node.js",
                     "Socket.IO",
-                    "Redis"
+                    "Redis",
+                    "MongoDB"
                 ],
                 "demoUrl": "#",
                 "githubUrl": "https://github.com/duongha30/HiLoEquation"
             },
             {
-                "emoji": "🛒",
-                "thumbnailGradient": "linear-gradient(135deg, #10b981 0%, #0ea5e9 100%)",
-                "title": "ECommerceNodeJS",
-                "description": "A full-featured e-commerce web application with product management, user authentication, cart, and order processing.",
-                "tags": [
-                    "Node.js",
-                    "MongoDB"
-                ],
-                "demoUrl": "#",
-                "githubUrl": "https://github.com/duongha30/ECommerceNodeJS"
-            },
-            {
                 "emoji": "🎥",
                 "thumbnailGradient": "linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)",
                 "title": "Google Meet Clone",
-                "description": "A real-time video calling and meetings app with peer-to-peer connections, room creation, and live chat powered by WebRTC and Socket.io; Claude Code integration in version 2.0",
+                "tagline": "Peer-to-peer video calling with rooms & live chat",
+                "problem": "Video calling forces real architectural calls: route media through a server (scalable, costly) or peer-to-peer (cheap, limited)? Building it surfaces WebRTC signaling, NAT traversal and room lifecycle — the unglamorous parts that decide whether a real-time product works.",
+                "approach": "P2P media via WebRTC/PeerJS to keep server cost near zero for small calls; Socket.IO for signaling and room management; live chat over the same channel. v2.0 was built AI-native with Claude Code driving architecture and implementation — a deliberate test of how fast a coding agent takes a real feature from plan to working code.",
+                "tradeoffs": "P2P keeps infra cheap but won't scale past small rooms (mesh topology) — chosen knowingly for the use case rather than standing up an SFU. Let the AI agent own large parts of v2.0, then reviewed its decisions.",
+                "outcome": "A working calls app with room creation, P2P video and live chat — plus a concrete data point on AI-native delivery speed that informs how I'd build an MVP under time pressure.",
                 "tags": [
                     "Claude Code",
                     "ReactJS",
@@ -187,6 +188,49 @@
                 ],
                 "demoUrl": "#",
                 "githubUrl": "https://github.com/duongha30/GoogleMeet"
+            },
+            {
+                "emoji": "🛒",
+                "thumbnailGradient": "linear-gradient(135deg, #10b981 0%, #0ea5e9 100%)",
+                "title": "ECommerceNodeJS",
+                "tagline": "End-to-end commerce backend: catalog, auth, cart, orders",
+                "problem": "Commerce is the canonical full-stack test — auth, data modeling, state that must stay correct (cart and order can't disagree), and money-adjacent flows where bugs are expensive.",
+                "approach": "Node.js service over MongoDB modeling products, users, carts and orders; server-side auth and order processing so the client never owns pricing or stock truth.",
+                "tradeoffs": "Chose MongoDB for fast iteration on an evolving schema, accepting weaker transactional guarantees than a relational store would give for orders — a tradeoff I'd revisit for real payments.",
+                "outcome": "A complete catalog → cart → checkout flow demonstrating full-stack fundamentals end-to-end. Natural next steps: a hosted demo and real payment integration.",
+                "tags": [
+                    "Node.js",
+                    "MongoDB"
+                ],
+                "demoUrl": "#",
+                "githubUrl": "https://github.com/duongha30/ECommerceNodeJS"
+            }
+        ]
+    },
+    "approach": {
+        "sectionLabel": "Approach",
+        "sectionTitle": "How I Build",
+        "intro": "How I think when I'm taking something from zero to shipped.",
+        "principles": [
+            {
+                "title": "Start from the user's problem",
+                "body": "I decide what to build by what removes the most user pain, not what's technically interesting. Features that don't change behavior get cut."
+            },
+            {
+                "title": "Ship the smallest thing that proves the idea",
+                "body": "An MVP exists to test one risky assumption. I build the thinnest slice that puts it in front of real users, then let their reaction decide what's next."
+            },
+            {
+                "title": "Reversible decisions fast, irreversible ones carefully",
+                "body": "UI library? Decide in minutes and move. Data model, auth, anything users or money depend on? That's where I slow down on the tradeoff."
+            },
+            {
+                "title": "Build to be thrown away — until it shouldn't be",
+                "body": "Early code optimizes for learning speed, not scale. I harden and refactor only the parts that survive contact with users."
+            },
+            {
+                "title": "Use AI agents to compress the build",
+                "body": "I work AI-native — coding agents handle plumbing so my time goes to architecture, tradeoffs and product decisions, where I actually add value."
             }
         ]
     },

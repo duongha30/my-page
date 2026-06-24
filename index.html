@@ -54,6 +54,16 @@
         </div>
     </section>
 
+    <section id="approach">
+        <div class="section-wrapper">
+            <p class="section-label" id="approach-label"></p>
+            <h2 class="section-title" id="approach-title"></h2>
+            <div class="section-divider"></div>
+            <p class="approach-intro" id="approach-intro"></p>
+            <div class="approach-grid" id="approach-grid"></div>
+        </div>
+    </section>
+
     <section id="education">
         <div class="section-wrapper">
             <p class="section-label" id="edu-label"></p>
@@ -97,6 +107,8 @@
                 '<h1 class="about-name">' + esc(a.name) + '</h1>' +
                 '<p class="about-title"><span>' + esc(a.titleHighlight) + '</span> - ' + esc(a.titleSuffix) + '</p>' +
                 '<p class="about-bio">' + esc(a.bio) + '</p>' +
+                (a.pitch ? '<p class="about-pitch">' + esc(a.pitch) + '</p>' : '') +
+                (a.domainNote ? '<p class="about-domain"><span class="about-domain-label">Domain depth:</span> ' + esc(a.domainNote) + '</p>' : '') +
                 '<div class="about-tech-stack">' +
                 a.techStack.map(function (t) {
                     return '<span class="about-tech-tag">' + esc(t) + '</span>';
@@ -136,21 +148,51 @@
             var p = data.projects;
             document.getElementById('proj-label').textContent = p.sectionLabel;
             document.getElementById('proj-title').textContent = p.sectionTitle;
+            function csRow(label, value) {
+                if (!value) return '';
+                return '<div class="cs-row">' +
+                    '<span class="cs-label">' + esc(label) + '</span>' +
+                    '<p class="cs-text">' + esc(value) + '</p>' +
+                    '</div>';
+            }
             document.getElementById('projects-grid').innerHTML = p.items.map(function (proj) {
-                return '<div class="project-card">' +
-                    '<div class="project-thumbnail" style="background: ' + esc(proj.thumbnailGradient) + ';">' + proj.emoji + '</div>' +
-                    '<div class="project-body">' +
-                    '<h3 class="project-title">' + esc(proj.title) + '</h3>' +
-                    '<p class="project-desc">' + esc(proj.description) + '</p>' +
-                    '<div class="project-tags">' +
+                var hasDemo = proj.demoUrl && proj.demoUrl !== '#';
+                return '<div class="case-study">' +
+                    '<div class="cs-header">' +
+                    '<div class="cs-thumbnail" style="background: ' + esc(proj.thumbnailGradient) + ';">' + proj.emoji + '</div>' +
+                    '<div class="cs-heading">' +
+                    '<h3 class="cs-title">' + esc(proj.title) + '</h3>' +
+                    '<p class="cs-tagline">' + esc(proj.tagline) + '</p>' +
+                    '<div class="cs-tags">' +
                     proj.tags.map(function (t) { return '<span class="project-tag">' + esc(t) + '</span>'; }).join('') +
                     '</div>' +
-                    '<div class="project-links">' +
-                    // '<a href="' + esc(proj.demoUrl) + '" class="project-link">' + SVG_DEMO + ' Live Demo</a>' +
-                    '<a href="' + esc(proj.githubUrl) + '" class="project-link">' + SVG_GITHUB + ' GitHub</a>' +
+                    '</div></div>' +
+                    '<div class="cs-body">' +
+                    csRow('Problem', proj.problem) +
+                    csRow('Approach & key decisions', proj.approach) +
+                    csRow('Challenges & tradeoffs', proj.tradeoffs) +
+                    csRow('Outcome', proj.outcome) +
                     '</div>' +
-                    '</div></div>';
+                    '<div class="cs-links project-links">' +
+                    (hasDemo ? '<a href="' + esc(proj.demoUrl) + '" class="project-link" target="_blank" rel="noopener noreferrer">' + SVG_DEMO + ' Live Demo</a>' : '') +
+                    '<a href="' + esc(proj.githubUrl) + '" class="project-link" target="_blank" rel="noopener noreferrer">' + SVG_GITHUB + ' GitHub</a>' +
+                    '</div>' +
+                    '</div>';
             }).join('');
+
+            // How I Build
+            var ap = data.approach;
+            if (ap) {
+                document.getElementById('approach-label').textContent = ap.sectionLabel;
+                document.getElementById('approach-title').textContent = ap.sectionTitle;
+                document.getElementById('approach-intro').textContent = ap.intro;
+                document.getElementById('approach-grid').innerHTML = ap.principles.map(function (pr) {
+                    return '<div class="principle-card">' +
+                        '<h3 class="principle-title">' + esc(pr.title) + '</h3>' +
+                        '<p class="principle-body">' + esc(pr.body) + '</p>' +
+                        '</div>';
+                }).join('');
+            }
 
             // Education
             var ed = data.education;
@@ -175,7 +217,7 @@
             footer.appendChild(fp);
 
             // Init after DOM is fully populated
-            initCarousel();
+            if (document.getElementById('carouselTrack')) initCarousel();
             initNavObserver();
         }
 
