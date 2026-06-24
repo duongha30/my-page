@@ -199,8 +199,35 @@ body {
     color: var(--text-secondary);
     font-size: 1rem;
     line-height: 1.85;
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
     max-width: 520px;
+}
+
+.about-pitch {
+    text-align: left;
+    border-left: 3px solid var(--accent);
+    background: var(--accent-dim);
+    padding: 0.9rem 1.1rem;
+    border-radius: 0 10px 10px 0;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 2rem;
+}
+
+.about-domain {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    max-width: 520px;
+    margin-top: -0.75rem;
+    margin-bottom: 2rem;
+}
+
+.about-domain-label {
+    color: var(--accent);
+    font-weight: 700;
 }
 
 .about-tech-stack {
@@ -477,9 +504,9 @@ body {
    PROJECTS SECTION
 =========================== */
 .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
 }
 
 .project-card {
@@ -582,6 +609,134 @@ body {
 .project-link svg {
     width: 14px;
     height: 14px;
+}
+
+/* ===========================
+   PROJECTS — CASE STUDIES
+=========================== */
+.case-study {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.75rem 2rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.case-study:hover {
+    border-color: rgba(56, 189, 248, 0.35);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(56, 189, 248, 0.1);
+}
+
+.cs-header {
+    display: flex;
+    gap: 1.1rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.cs-thumbnail {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.9rem;
+}
+
+.cs-heading {
+    flex: 1;
+}
+
+.cs-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+    margin-bottom: 0.2rem;
+}
+
+.cs-tagline {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.7rem;
+}
+
+.cs-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.cs-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 2rem;
+}
+
+.cs-label {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.35rem;
+}
+
+.cs-text {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.cs-links {
+    margin-top: 1.5rem;
+}
+
+/* ===========================
+   HOW I BUILD SECTION
+=========================== */
+.approach-intro {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 640px;
+    margin-bottom: 2.5rem;
+}
+
+.approach-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.principle-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.principle-card:hover {
+    border-color: rgba(56, 189, 248, 0.3);
+    transform: translateY(-4px);
+}
+
+.principle-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.6rem;
+}
+
+.principle-body {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
 }
 
 /* ===========================
@@ -839,7 +994,17 @@ footer a {
         grid-template-columns: 1fr;
     }
 
-    .projects-grid {
+    .about-pitch {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .cs-body {
+        grid-template-columns: 1fr;
+        gap: 1.1rem;
+    }
+
+    .approach-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
@@ -862,7 +1027,17 @@ footer a {
         padding: calc(var(--nav-height) + 48px) 4% 60px;
     }
 
-    .projects-grid {
+    .case-study {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .cs-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.85rem;
+    }
+
+    .approach-grid {
         grid-template-columns: 1fr;
     }
 
