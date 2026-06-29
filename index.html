@@ -176,6 +176,7 @@
                     '<div class="cs-links project-links">' +
                     (hasDemo ? '<a href="' + esc(proj.demoUrl) + '" class="project-link" target="_blank" rel="noopener noreferrer">' + SVG_DEMO + ' Live Demo</a>' : '') +
                     '<a href="' + esc(proj.githubUrl) + '" class="project-link" target="_blank" rel="noopener noreferrer">' + SVG_GITHUB + ' GitHub</a>' +
+                    (proj.testAccount ? '<span class="cs-test-account">' + esc(proj.testAccount).replace(/\\n/g, '<br>') + '</span>' : '') +
                     '</div>' +
                     '</div>';
             }).join('');
