@@ -611,6 +611,18 @@ body {
     height: 14px;
 }
 
+.cs-test-account {
+    margin-left: auto;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.25rem 0.6rem;
+    line-height: 1.6;
+    font-family: monospace;
+}
+
 /* ===========================
    PROJECTS — CASE STUDIES
 =========================== */

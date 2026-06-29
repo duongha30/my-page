@@ -154,6 +154,7 @@
                 "thumbnailGradient": "linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%)",
                 "title": "HiLoEquation",
                 "tagline": "Real-time multiplayer math-meets-poker card game",
+                "testAccount": "Test Accounts: tester1@gmail.com/0000 and tester2@gmail.com/0000",
                 "problem": "Real-time multiplayer is where most side projects break — every player must see identical hands, bets, and turn state within milliseconds, and one source-of-truth bug means a player sees the wrong board or someone else's hidden card. I wanted to prove I could build an authoritative, low-latency multiplayer engine, not just CRUD with a chat layer on top.",
                 "approach": "Server-authoritative design: a Node.js + Socket.IO server owns all game state (deck, hands, bets, betting-round turns) in Redis and broadcasts deltas — clients never trust their own copy. Each player's hidden 'hole card' is AES-256-CBC encrypted per-player before broadcast, so a sniffed socket payload can't reveal an opponent's hand while the server still holds plaintext for scoring. A deterministic equation validator re-checks and auto-corrects every submitted equation server-side (operand/operator alternation, sqrt/multiply combinators, standard precedence) rather than trusting client-submitted values. MongoDB persists durable data (accounts, rooms, RS256 JWT key pairs); Redux Toolkit keeps client state predictable off the socket event stream.",
                 "tradeoffs": "Chose server-authoritative over peer-to-peer for correctness — more round trips and server load in exchange for a game that can't desync or be cheated by a modified client. Later added a client-side mirror of the equation validator purely for live UX feedback (instant ✓/✗ while arranging cards), but kept it advisory-only: the server's re-validated result is what actually pays out the pot.",
@@ -167,7 +168,7 @@
                     "Redis",
                     "MongoDB"
                 ],
-                "demoUrl": "#",
+                "demoUrl": "https://hiloequation.com",
                 "githubUrl": "https://github.com/duongha30/HiLoEquation"
             },
             {
