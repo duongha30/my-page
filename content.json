@@ -124,7 +124,7 @@
         ],
         "timeline": [
             {
-                "date": "Oct 2021 — July 2026",
+                "date": "Oct 2021 — Present",
                 "role": "Software Engineer",
                 "company": "Viaccess-Orca · Finland",
                 "bullets": [
@@ -132,6 +132,17 @@
                     "Shipped and maintained a white-label streaming platform delivered to international TV providers across six platforms from a single shared codebase.",
                     "Built customer-facing features end-to-end (RCU key mapping, continuous-watching carousel, performance work) and reviewed peers' code.",
                     "Built the team's automated testing system in Robot Framework — learning Python from zero — delivering 660 keyword-driven test cases by Q1 2026, designed so non-engineers could extend coverage; managed the CI/CD release pipelines."
+                ]
+            },
+            {
+                "date": "June 2026 — Present",
+                "role": "Full Stack Engineer",
+                "company": "JoyNow · Finland",
+                "bullets": [
+                    "Owned the mobile client app at JoyNow, a cross-platform social media app (React Native 0.86 / React 19, New Architecture + Hermes)",
+                    "Authored 80% of the codebase (104 of 126 commits, 41K LOC) and designed the Yarn 3 monorepo that separates a platform-agnostic TypeScript core (Redux Toolkit + redux-persist, a retrying fetch REST client configured by dependency injection, i18next EN/FI) from the React Native client, keeping state, API, and domain logic reusable across future platforms.",
+                    "Built the app's auth and real-time backbone end-to-end: Google Sign-In → backend JWT exchange with refresh tokens in the OS Keychain and single-flight token rotation (RFC 9700) across cold-start, mid-session 401, and foreground-resume triggers; Socket.IO chat with optimistic sends, cursor pagination, and multipart attachments; dual-channel push via FCM + WebSocket with schema-validated payloads; and a Google Places–backed map discovery screen — all shipped behind a remote kill-switch / force-update gate.",
+                    "Contributed to building NestJS modules / Prisma / PostgreSQL backend — schema design, CRUD and membership APIs, access control, and integration tests."
                 ]
             },
             {
